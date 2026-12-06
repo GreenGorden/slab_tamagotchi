@@ -1,0 +1,149 @@
+// --- ZUSTÄNDE (Welcher Bildschirm wird gerade angezeigt?) ---
+final int MENU = 0;
+final int SPIEL = 1;
+final int SETTINGS = 2;
+
+int zustand = MENU; // Start im Hauptmenü
+
+// --- EINSTELLUNGEN (Settings) ---
+boolean soundAn = true;
+boolean darkMode = false;
+
+void setup() {
+  size(800, 600);
+}
+
+void draw() {
+  // Hintergrundfarbe je nach Dark-Mode-Einstellung wählen
+  if (darkMode) {
+    background(30, 40, 60); // Dunkelblau-Grau
+  } else {
+    background(240, 245, 250); // Helles Grau
+  }
+
+  // Passenden Bildschirm zeichnen
+  if (zustand == MENU) {
+    zeichneMenu();
+  } else if (zustand == SETTINGS) {
+    zeichneSettings();
+  } else if (zustand == SPIEL) {
+    zeichneSpiel();
+  }
+}
+
+
+// 1. DIE DREI BILDSCHIRME
+
+
+void zeichneMenu() {
+  // Titel
+  setzeTextFarbe();
+  textAlign(CENTER, CENTER);
+  textSize(44);
+  text("TAMAGOTCHI", width / 2, 140);
+
+  // Drei Buttons in der Mitte
+  zeichneButton("Spielen", 280, 240, 240, 55);
+  zeichneButton("Einstellungen", 280, 315, 240, 55);
+  zeichneButton("Beenden", 280, 390, 240, 55);
+}
+
+void zeichneSettings() {
+  // Titel
+  setzeTextFarbe();
+  textAlign(CENTER, CENTER);
+  textSize(36);
+  text("Einstellungen", width / 2, 140);
+
+  // Dynamischer Text für die Schalter
+  String soundText = "Sound: " + (soundAn ? "AN" : "AUS");
+  String designText = "Design: " + (darkMode ? "Dunkel" : "Hell");
+
+  // Buttons
+  zeichneButton(soundText, 250, 240, 300, 55);
+  zeichneButton(designText, 250, 315, 300, 55);
+  zeichneButton("Zurück", 280, 415, 240, 55);
+}
+
+void zeichneSpiel() {
+  setzeTextFarbe();
+  textAlign(CENTER, CENTER);
+  textSize(32);
+  text("Tamagotchi Spielausfürhung hier!", width / 2, 220);
+
+  textSize(18);
+  text("Aktiver Sound: " + (soundAn ? "AN" : "AUS"), width / 2, 270);
+
+  // Platzhalter-Tier (einfacher Kreis)
+  fill(250, 204, 21);
+  stroke(0);
+  strokeWeight(2);
+  ellipse(width / 2, 345, 70, 70);
+
+  // Zurück-Button
+  zeichneButton("Zurück zum Menü", 280, 430, 240, 55);
+}
+
+
+// 2. MAUSKLICKS VERARBEITEN
+
+
+void mousePressed() {
+  if (zustand == MENU) {
+    if (istMausUeber(280, 240, 240, 55)) {
+      zustand = SPIEL;
+    } else if (istMausUeber(280, 315, 240, 55)) {
+      zustand = SETTINGS;
+    } else if (istMausUeber(280, 390, 240, 55)) {
+      exit(); // Beendet das Programm
+    }
+  } 
+  else if (zustand == SETTINGS) {
+    if (istMausUeber(250, 240, 300, 55)) {
+      soundAn = !soundAn; // Wechselt true <-> false
+    } else if (istMausUeber(250, 315, 300, 55)) {
+      darkMode = !darkMode; // Wechselt true <-> false
+    } else if (istMausUeber(280, 415, 240, 55)) {
+      zustand = MENU;
+    }
+  } 
+  else if (zustand == SPIEL) {
+    if (istMausUeber(280, 430, 240, 55)) {
+      zustand = MENU;
+    }
+  }
+}
+
+
+// 3. HILFSFUNKTIONEN (Für saubere Buttons)
+
+
+void zeichneButton(String beschriftung, int x, int y, int breite, int hoehe) {
+  // Farbe ändern, wenn Maus drüber ist (Hover-Effekt)
+  if (istMausUeber(x, y, breite, hoehe)) {
+    fill(37, 99, 235); // Kräftiges Blau beim Drüberfahren
+  } else {
+    fill(59, 130, 246); // Normales Blau
+  }
+
+  noStroke();
+  rect(x, y, breite, hoehe, 8); // Die 8 macht leicht abgerundete Ecken
+
+  // Text im Button
+  fill(255);
+  textAlign(CENTER, CENTER);
+  textSize(20);
+  text(beschriftung, x + breite / 2, y + hoehe / 2);
+}
+
+boolean istMausUeber(int x, int y, int breite, int hoehe) {
+  return mouseX >= x && mouseX <= x + breite && mouseY >= y && mouseY <= y + hoehe;
+}
+
+void setzeTextFarbe() {
+  if (darkMode) {
+    fill(255); // Weißer Text im Dark Mode
+  } else {
+    fill(15, 23, 42); // Dunkler Text im Hell-Modus
+  }
+}
