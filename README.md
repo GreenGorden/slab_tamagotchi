@@ -9,8 +9,8 @@ Ziel des Projektes ist es, ein Haustier zu erschaffen, dessen Wohlbefinden von d
 ## 🎯 Features & Roadmap
 
 ### Phase 1: Minimalziele (Basis)
-- [ ] Grundbedürfnisse des Tieres (**Nahrung**, **Hygiene**, **Energie**)
-- [ ] Zeitabhängiges Absinken der Werte & Zustandslogik
+- [X] Grundbedürfnisse des Tieres (**Nahrung**, **Hygiene**, **Energie**)
+- [X] Zeitabhängiges Absinken der Werte & Zustandslogik
 - [ ] Maussteuerung und einfache Benutzeroberfläche (UI)
 - [ ] Erste interaktive Processing-Mechaniken
 
@@ -21,6 +21,7 @@ Ziel des Projektes ist es, ein Haustier zu erschaffen, dessen Wohlbefinden von d
 - [ ] „Kill-Score“ (Scoreboard mit Überlebenszeit, Tieranzahl etc.)
 
 ### Phase 3: Optionale Ideen (Ausblick)
+- [X] Hauptmenü, Einstellungen
 - [ ] Auswahl verschiedener Tierarten mit eigenen Bedürfnissen
 - [ ] Bekleidung / Accessoires für das Haustier
 - [ ] Anpassbare Umgebung / Hintergründe (z. B. Wald)
