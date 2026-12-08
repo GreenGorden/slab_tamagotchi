@@ -2,8 +2,9 @@ float hunger = 100;
 float hygiene = 100;
 float energie = 100;
 String eingabe =""; 
+Double zeitfaktor ;
 boolean nameGegeben= false;
-
+double zeit= 0;
 String name = ""; 
 boolean verhungert = false;
 String filename = "data/haustier.csv";
@@ -67,7 +68,7 @@ if (!nameGegeben) {
     return;
   }
   if (!verhungert) {
-    hunger = max(0, hunger - 0.1);
+    hunger = max(0, hunger - 0.05);
     hygiene = max(0, hygiene - 0.07);
     energie = max(0, energie - 0.05);
     if (hunger <= 0) {
@@ -122,6 +123,10 @@ void beduerfnisseLaden() {
       hunger = row.getFloat("hunger");
       hygiene = row.getFloat("hygiene");
       energie = row.getFloat("energie");
+      zeit= row.getDouble("zeit");
+      zeit= System.currentTimeMillis()-zeit;
+      zeitfaktor= zeit/16;
+      hunger= hunger-(0.05*zeitfaktor.floatValue());
       if (hunger <= 0) {
         verhungert = true;
       }
@@ -139,11 +144,13 @@ void beduerfnisseSpeichern() {
   table.addColumn("hunger");
   table.addColumn("hygiene");
   table.addColumn("energie");
+  table.addColumn("zeit");
   TableRow row = table.addRow();
   row.setString("name",name);
   row.setFloat("hunger", hunger);
   row.setFloat("hygiene", hygiene);
   row.setFloat("energie", energie);
+  row.setDouble("zeit", System.currentTimeMillis());
   saveTable(table, filename);
 }
 
