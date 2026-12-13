@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo/pre_alpha.svg" alt="Tamagotchi Projekt Logo" width="420">
+  <img src="https://raw.githubusercontent.com/GreenGorden/slab_tamagotchi/6ad2f6e9213b05c02f72f77aec370d1913cd5188/assets/logo/pre_alpha.svg" alt="Tamagotchi Projekt Logo" width="840">
 </p>
 
 # 🐾 Tamagotchi – Virtuelles Haustier
