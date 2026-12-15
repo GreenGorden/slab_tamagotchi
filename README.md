@@ -55,7 +55,7 @@ Ziel des Projektes ist es, eine Katze als virtuelles Haustier zu erschaffen, der
 
 | Name | Rolle im Projekt |
 | :--- | :--- |
-| **Gorden Dohmen** | Koordinator, Wiki-Ansprechpartner & Programmierung (Menüs / Physik) |
+| **Gorden Dohmen** | Koordinator (Wiki & GitHub) & Programmierer |
 | **Robin Groß-Holtwick** | Programmierer (Bedürfnisse, Logik & Speichersystem) |
 | **Georgio Axellano Nareswara** | UI- & Grafikdesigner (Katzen-Animationen, UI/UX, Logo & Icons) |
 | **Sam Schliwinski** | Programmierer für Mausinteraktion |
