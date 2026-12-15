@@ -1,0 +1,124 @@
+// --- BALL-EIGENSCHAFTEN ---
+float x = 400;
+float y = 150;
+float vx = 5;       // Geschwindigkeit nach rechts/links
+float vy = 0;       // Geschwindigkeit nach oben/unten
+float radius = 30;
+float winkel = 0;   // Für die sichtbare Roll-Drehung
+
+// --- PHYSIK-WERTE ---
+float schwerkraft = 0.5;     // Zieht den Ball nach unten
+float abprall = 0.75;        // 0.75 = verliert 25% Schwung pro Aufprall
+float luftWiderstand = 0.998;
+float bodenReibung = 0.98;   // Bremst den Ball beim Rollen am Boden ab
+
+boolean wirdGezogen = false;
+
+void setup() {
+  size(800, 600);
+}
+
+void draw() {
+  background(241, 245, 249);
+
+  // Kurze Anleitung oben
+  fill(71, 85, 105);
+  textAlign(CENTER);
+  textSize(16);
+  text("Ball mit der Maus greifen und werfen!", width / 2, 35);
+
+  if (wirdGezogen) {
+    // Ball folgt der Maus (bleibt im Fenster)
+    x = constrain(mouseX, radius, width - radius);
+    y = constrain(mouseY, radius, height - radius);
+
+    // Maus-Geschwindigkeit & Richtung berechnen (lerp macht den Wurf geschmeidiger)
+    vx = lerp(vx, mouseX - pmouseX, 0.6);
+    vy = lerp(vy, mouseY - pmouseY, 0.6);
+
+    // Maximalgeschwindigkeit begrenzen, damit er nicht zu extrem fliegt
+    vx = constrain(vx, -35, 35);
+    vy = constrain(vy, -35, 35);
+  } else {
+    // 1. Schwerkraft & Luftwiderstand anwenden
+    vy += schwerkraft;
+    vx *= luftWiderstand;
+
+    // 2. Position bewegen
+    x += vx;
+    y += vy;
+
+    // 3. Abprallen an den Seitenwänden (Links & Rechts)
+    if (x >= width - radius) {
+      x = width - radius;
+      vx = -vx * abprall;
+    } else if (x <= radius) {
+      x = radius;
+      vx = -vx * abprall;
+    }
+
+    // 4. Abprallen an der Decke (Oben)
+    if (y <= radius) {
+      y = radius;
+      vy = -vy * abprall;
+    }
+
+    // 5. Boden-Kollision: Abprallen -> Rollen -> Stehenbleiben
+    if (y >= height - radius) {
+      y = height - radius;
+
+      // Wenn er kaum noch vertikalen Schwung hat: nicht mehr hüpfen, sondern rollen!
+      if (abs(vy) < 1.5) {
+        vy = 0;
+      } else {
+        vy = -vy * abprall;
+      }
+
+      // Bodenreibung bremst das horizontale Rollen ab
+      vx *= bodenReibung;
+
+      // Wenn er ganz langsam ist, komplett anhalten
+      if (abs(vx) < 0.08) {
+        vx = 0;
+      }
+    }
+  }
+
+  // Ball rollt optisch passend zur horizontalen Bewegung
+  winkel += vx / radius;
+
+  // --- BALL ZEICHNEN ---
+  pushMatrix();
+  translate(x, y);
+  rotate(winkel);
+
+  // Äußerer Kreis
+  fill(239, 68, 68); // Schönes Rot (wie ein Spielball / Wollknäuel)
+  stroke(153, 27, 27);
+  strokeWeight(3);
+  ellipse(0, 0, radius * 2, radius * 2);
+
+  // Kreuz-Linien im Ball, damit man das Rollen gut sieht
+  stroke(255, 220);
+  strokeWeight(2);
+  line(-radius + 4, 0, radius - 4, 0);
+  line(0, -radius + 4, 0, radius - 4);
+  popMatrix();
+}
+
+// ==========================================
+// MAUS-STEUERUNG
+// ==========================================
+
+void mousePressed() {
+  // Prüfen, ob man mit der Maus auf den Ball geklickt hat
+  if (dist(mouseX, mouseY, x, y) <= radius + 10) {
+    wirdGezogen = true;
+    vx = 0;
+    vy = 0;
+  }
+}
+
+void mouseReleased() {
+  wirdGezogen = false;
+}
